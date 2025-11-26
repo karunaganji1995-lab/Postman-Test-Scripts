@@ -1,0 +1,68 @@
+{
+	"info": {
+		"_postman_id": "0456b808-0253-4d27-9990-606075a1d256",
+		"name": "Test Scripts",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "42605228",
+		"_collection_link": "https://xyz999-9963.postman.co/workspace/Project_30-05~3a7b26e3-ae21-43d4-8281-e9049da44f35/collection/42605228-0456b808-0253-4d27-9990-606075a1d256?action=share&source=collection_link&creator=42605228"
+	},
+	"item": [
+		{
+			"name": "MultipleUser",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"//To Verify Response Code\r",
+							"tests[\"verify response code\"]=responseCode.code==200; \r",
+							"\r",
+							"//To Verify name Michael\r",
+							"tests[\"String name match\"]=responseBody.has(\"Michael\"); \r",
+							"\r",
+							"//To validate id as 8 for firstname Lindsay from JSON Response\r",
+							"var jsonRes=JSON.parse(responseBody);\r",
+							"tests[\"check for Lindsay's id\"]=jsonRes.data[1].id==8;\r",
+							"\r",
+							"//To verify Michael's \"lastname\" as \"lawson\" from JSON Response\r",
+							"var jsonRes=JSON.parse(responseBody);\r",
+							"tests[\"check for Michael's lastname\"]=jsonRes.data[0].last_name==\"Lawson\";"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "reqres-free-v1",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://reqres.in/api/users?page=2",
+					"protocol": "https",
+					"host": [
+						"reqres",
+						"in"
+					],
+					"path": [
+						"api",
+						"users"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "2"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
